@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Tienda</title>
+</head>
+<body>
+    <h1>Eliminar Registro</h1>
+    <h3>¿Estás seguro de que deseas eliminar esta tienda?</h3>
+
+    <ul>
+        <li><strong>ID:</strong> <span th:text="${tienda.id}"></span></li>
+        <li><strong>Nombre:</strong> <span th:text="${tienda.nombre}"></span></li>
+        <li><strong>Dirección:</strong> <span th:text="${tienda.direccion}"></span></li>
+        <li><strong>Teléfono:</strong> <span th:text="${tienda.telefono}"></span></li>
+        <li><strong>Ciudad:</strong> <span th:text="${tienda.ciudad}"></span></li>
+    </ul>
+
+    <form th:action="@{/tiendas/eliminar/{id}(id=${tienda.id})}" method="post">
+        <button type="submit">Sí, Eliminar</button>
+        <a th:href="@{/tiendas}"><button type="button">Cancelar</button></a>
+    </form>
+</body>
+</html>
