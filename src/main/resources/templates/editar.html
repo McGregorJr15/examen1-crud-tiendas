@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Tienda</title>
+</head>
+<body>
+    <h1>Editar Tienda</h1>
+
+    <form th:action="@{/tiendas/editar/{id}(id=${tienda.id})}" method="post" th:object="${tienda}">
+        
+        <input type="hidden" th:field="*{id}" />
+        
+        <label>ID: <span th:text="${tienda.id}"></span></label><br><br>
+
+        <label>Nombre:</label><br>
+        <input type="text" th:field="*{nombre}" required /><br><br>
+
+        <label>Dirección:</label><br>
+        <input type="text" th:field="*{direccion}" required /><br><br>
+
+        <label>Teléfono:</label><br>
+        <input type="text" th:field="*{telefono}" required /><br><br>
+
+        <label>Ciudad:</label><br>
+        <input type="text" th:field="*{ciudad}" required /><br><br>
+
+        <button type="submit">Actualizar</button>
+        <a th:href="@{/tiendas}"><button type="button">Cancelar</button></a>
+    </form>
+</body>
+</html>

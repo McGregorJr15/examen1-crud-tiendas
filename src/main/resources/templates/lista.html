@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tiendas</title>
+</head>
+<body>
+    <h1>Catálogo de Tiendas</h1>
+    
+    <a th:href="@{/tiendas/nuevo}">
+        <button type="button">Agregar Nueva Tienda</button>
+    </a>
+    <br><br>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Dirección</th>
+                <th>Teléfono</th>
+                <th>Ciudad</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="tienda : ${tiendas}">
+                <td th:text="${tienda.id}"></td>
+                <td th:text="${tienda.nombre}"></td>
+                <td th:text="${tienda.direccion}"></td>
+                <td th:text="${tienda.telefono}"></td>
+                <td th:text="${tienda.ciudad}"></td>
+                <td>
+                    <a th:href="@{/tiendas/editar/{id}(id=${tienda.id})}"><button type="button">Editar</button></a>
+                    <a th:href="@{/tiendas/eliminar/{id}(id=${tienda.id})}"><button type="button">Eliminar</button></a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
